@@ -17,9 +17,9 @@ pub(super) fn update(
         let max_speed = 0.5f32 * ACTION_GAME_SPEED_SCALE;
         let accel = 0.01f32 * ACTION_GAME_SPEED_SCALE;
 
-        if keys.pressed(KeyCode::KeyD) {
+        if keys.pressed(crate::config::keys::MOVE_RIGHT) {
             velocity.v.x += accel;
-        } else if keys.pressed(KeyCode::KeyA) {
+        } else if keys.pressed(crate::config::keys::MOVE_LEFT) {
             velocity.v.x -= accel;
         } else {
             velocity.v.x -= accel * 0.5;

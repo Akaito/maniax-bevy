@@ -4,8 +4,8 @@ use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 use crate::common_plugins::Velocity;
 
 mod action_game;
-mod colors;
 mod common_plugins;
+pub mod config;
 
 fn main() {
     App::new()
@@ -31,7 +31,7 @@ fn main() {
         .add_plugins(common_plugins::KenneyNewPlatformerAssets)
         .add_plugins(action_game::ActionGamePlugin)
         .add_systems(Startup, setup)
-        .insert_resource(ClearColor(colors::DRACULA.background))
+        .insert_resource(ClearColor(config::colors::DRACULA.background))
         .run();
 }
 
