@@ -1,13 +1,7 @@
 use bevy::{log::LogPlugin, prelude::*, window::WindowResolution};
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
-use crate::common_plugins::{
-    Velocity,
-    kenney_new_platformer::{
-        self,
-        characters::{CharacterResources, CharacterSpriteController},
-    },
-};
+use crate::common_plugins::{Velocity, kenney_new_platformer};
 
 mod action_game;
 mod common_plugins;
@@ -41,16 +35,12 @@ fn main() {
         .run();
 }
 
-fn setup(
-    mut commands: Commands,
-    mut asset_server: ResMut<AssetServer>,
-    kenney_characters: Res<CharacterResources>,
-) {
+fn setup(mut commands: Commands) {
     commands.spawn(Camera2d);
     commands.spawn((
         Transform::from_xyz(0., 0., 1.).with_scale(Vec3::splat(0.5)),
         Sprite::default(),
-        CharacterSpriteController {
+        kenney_new_platformer::characters::SpriteController {
             character: kenney_new_platformer::characters::Character::Purple,
             animation: kenney_new_platformer::characters::Animation::Walk,
             ..default()
@@ -61,7 +51,7 @@ fn setup(
     commands.spawn((
         Transform::from_xyz(0., 100., 1.).with_scale(Vec3::splat(0.5)),
         Sprite::default(),
-        CharacterSpriteController {
+        kenney_new_platformer::characters::SpriteController {
             character: kenney_new_platformer::characters::Character::Green,
             animation: kenney_new_platformer::characters::Animation::Front,
             ..default()

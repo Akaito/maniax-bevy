@@ -5,8 +5,6 @@ use bevy::prelude::*;
 pub mod characters;
 pub mod kenney_atlas;
 
-pub const CHARACTER_GREEN_FRONT: &str =
-    "kenney_new-platformer-pack-1.1/Sprites/Characters/Double/character_green_front.png";
 pub const SHEET_CHARACTERS_FRONT_PNG: &str =
     "kenney_new-platformer-pack-1.1/Spritesheets/spritesheet-characters-double.png";
 pub const SHEET_CHARACTERS_FRONT_XML: &str =
@@ -23,7 +21,7 @@ impl Plugin for AssetsPlugin {
 }
 
 fn load_assets(
-    mut asset_server: ResMut<AssetServer>,
+    asset_server: ResMut<AssetServer>,
     mut characters_handles: ResMut<characters::CharacterResources>,
 ) {
     characters_handles.image = asset_server.load(SHEET_CHARACTERS_FRONT_PNG);

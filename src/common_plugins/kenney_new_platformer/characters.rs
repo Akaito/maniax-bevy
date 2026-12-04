@@ -14,7 +14,7 @@ impl CharacterResources {
 }
 
 #[derive(Component, Debug, Default)]
-pub struct CharacterSpriteController {
+pub struct SpriteController {
     pub character: Character,
     pub animation: Animation,
     pub frame: u32,
@@ -22,7 +22,7 @@ pub struct CharacterSpriteController {
 
 pub fn animate_characters(
     resources: Res<CharacterResources>,
-    query: Query<(&mut Sprite, &CharacterSpriteController)>,
+    query: Query<(&mut Sprite, &SpriteController)>,
 ) {
     for (mut sprite, controller) in query {
         if sprite.image != resources.image {
@@ -35,8 +35,11 @@ pub fn animate_characters(
             });
         }
         if let Some(atlas) = &mut sprite.texture_atlas {
-            atlas.index =
-                CharacterResources::frame_index(controller.character, controller.animation, 0);
+            atlas.index = CharacterResources::frame_index(
+                controller.character,
+                controller.animation,
+                controller.frame,
+            );
         }
     }
 }
