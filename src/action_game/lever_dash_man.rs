@@ -1,4 +1,4 @@
-//! List 1-1: CLeverDashMan (page 19)
+//! List 1-1: CLeverDashMan
 use bevy::prelude::*;
 
 use crate::{action_game::ACTION_GAME_SPEED_SCALE, common_plugins::Velocity};

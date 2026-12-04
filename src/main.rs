@@ -45,4 +45,12 @@ fn setup(mut commands: Commands, mut asset_server: ResMut<AssetServer>) {
         Velocity::default(),
         action_game::LeverDashMan::default(),
     ));
+    commands.spawn((
+        Transform::from_xyz(0., 100., 1.).with_scale(Vec3::splat(0.5)),
+        Sprite::from_image(asset_server.load(
+            "kenney_new-platformer-pack-1.1/Sprites/Characters/Double/character_green_front.png",
+        )),
+        Velocity::default(),
+        action_game::ButtonDashMan::default(),
+    ));
 }
