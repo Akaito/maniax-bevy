@@ -4,8 +4,8 @@ use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 use crate::common_plugins::{
     Velocity,
     kenney_new_platformer::{
-        KENNEY_NEW_PLATFORMER_CHARACTERS_ANIM_FRONT, KENNEY_NEW_PLATFORMER_CHARACTERS_ANIM_WALK,
-        KenneyNewPlatformer_Characters, KenneyNewPlatformerCharacters,
+        self,
+        characters::{CharacterResources, CharacterSpriteController},
     },
 };
 
@@ -44,21 +44,15 @@ fn main() {
 fn setup(
     mut commands: Commands,
     mut asset_server: ResMut<AssetServer>,
-    kenney_characters: Res<KenneyNewPlatformer_Characters>,
+    kenney_characters: Res<CharacterResources>,
 ) {
     commands.spawn(Camera2d);
     commands.spawn((
         Transform::from_xyz(0., 0., 1.).with_scale(Vec3::splat(0.5)),
-        Sprite {
-            image: kenney_characters.image.clone(),
-            texture_atlas: Some(TextureAtlas {
-                layout: kenney_characters.atlas_layout.clone(),
-                index: KenneyNewPlatformer_Characters::frame_index(
-                    KenneyNewPlatformerCharacters::Purple,
-                    &KENNEY_NEW_PLATFORMER_CHARACTERS_ANIM_WALK,
-                    0,
-                ),
-            }),
+        Sprite::default(),
+        CharacterSpriteController {
+            character: kenney_new_platformer::characters::Character::Purple,
+            animation: kenney_new_platformer::characters::Animation::Walk,
             ..default()
         },
         Velocity::default(),
@@ -66,9 +60,12 @@ fn setup(
     ));
     commands.spawn((
         Transform::from_xyz(0., 100., 1.).with_scale(Vec3::splat(0.5)),
-        Sprite::from_image(asset_server.load(
-            "kenney_new-platformer-pack-1.1/Sprites/Characters/Double/character_green_front.png",
-        )),
+        Sprite::default(),
+        CharacterSpriteController {
+            character: kenney_new_platformer::characters::Character::Green,
+            animation: kenney_new_platformer::characters::Animation::Front,
+            ..default()
+        },
         Velocity::default(),
         action_game::ButtonDashMan::default(),
     ));
