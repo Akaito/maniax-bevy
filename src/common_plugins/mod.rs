@@ -1,4 +1,4 @@
-mod kenney_new_platformer;
+pub mod kenney_new_platformer;
 mod quit_buttons;
 mod velocity;
 
