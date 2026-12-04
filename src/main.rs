@@ -1,6 +1,7 @@
 use bevy::{log::LogPlugin, prelude::*, window::WindowResolution};
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
+mod colors;
 mod common_plugins;
 
 fn main() {
@@ -24,6 +25,7 @@ fn main() {
         .add_plugins(WorldInspectorPlugin::new())
         .add_plugins(common_plugins::AppQuitButtonsPlugin)
         .add_systems(Startup, setup)
+        .insert_resource(ClearColor(colors::DRACULA.background))
         .run();
 }
 
