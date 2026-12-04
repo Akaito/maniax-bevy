@@ -1,7 +1,7 @@
 use bevy::prelude::*;
 
 #[derive(Debug, Default, Clone, Copy)] // core
-#[derive(Component)] // bevy
+#[derive(Component, Reflect)] // bevy
 pub struct Velocity {
     pub v: Vec2,
 }

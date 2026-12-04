@@ -1,6 +1,8 @@
 use bevy::{log::LogPlugin, prelude::*, window::WindowResolution};
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
+use crate::common_plugins::Velocity;
+
 mod action_game;
 mod colors;
 mod common_plugins;
@@ -27,6 +29,7 @@ fn main() {
         .add_plugins(common_plugins::AppQuitButtonsPlugin)
         .add_plugins(common_plugins::VelocityPlugin)
         .add_plugins(common_plugins::KenneyNewPlatformerAssets)
+        .add_plugins(action_game::ActionGamePlugin)
         .add_systems(Startup, setup)
         .insert_resource(ClearColor(colors::DRACULA.background))
         .run();
@@ -39,6 +42,7 @@ fn setup(mut commands: Commands, mut asset_server: ResMut<AssetServer>) {
         Sprite::from_image(asset_server.load(
             "kenney_new-platformer-pack-1.1/Sprites/Characters/Double/character_green_front.png",
         )),
-        action_game::lever_dash_man::LeverDashMan::default(),
+        Velocity::default(),
+        action_game::LeverDashMan::default(),
     ));
 }
