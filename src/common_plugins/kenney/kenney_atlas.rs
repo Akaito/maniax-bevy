@@ -3,11 +3,11 @@ use serde::Deserialize;
 
 #[derive(Debug, Clone)] // core
 #[derive(Deserialize)] // serde
-pub(super) struct KenneyTextureAtlas<FrameName> {
+pub(super) struct KenneyTextureAtlas<SubTextureName = String> {
     //#[serde(rename = "@imagePath")]
     //pub image_path: String,
     #[serde(rename = "SubTexture")]
-    pub sub_textures: Vec<KenneySubTexture<FrameName>>,
+    pub sub_textures: Vec<KenneySubTexture<SubTextureName>>,
 }
 
 #[derive(Debug, Clone)] // core
