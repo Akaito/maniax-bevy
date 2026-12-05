@@ -1,8 +1,8 @@
-pub mod kenney_new_platformer;
+pub mod kenney;
 mod quit_buttons;
 mod velocity;
 
-pub use kenney_new_platformer::AssetsPlugin as KenneyNewPlatformerAssets;
+pub use kenney::AssetsPlugin as KenneyNewPlatformerAssets;
 
 pub use quit_buttons::AppQuitButtonsPlugin;
 

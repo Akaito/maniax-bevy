@@ -1,7 +1,7 @@
 use bevy::prelude::*;
 use std::io::Read as _;
 
-use crate::common_plugins::kenney_new_platformer::{
+use crate::common_plugins::kenney::{
     SHEET_CHARACTERS_FRONT_PNG, SHEET_CHARACTERS_FRONT_XML, kenney_atlas,
 };
 

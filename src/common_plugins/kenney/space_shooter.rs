@@ -2,7 +2,7 @@ use bevy::prelude::*;
 use serde::Deserialize;
 use std::io::Read as _;
 
-use crate::common_plugins::kenney_new_platformer::kenney_atlas;
+use crate::common_plugins::kenney::kenney_atlas;
 
 pub const SHEET_PNG: &str = "kenney_space-shooter-remastered/Spritesheet/sheet.png";
 pub const SHEET_XML: &str = "kenney_space-shooter-remastered/Spritesheet/sheet.xml";

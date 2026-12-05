@@ -3,7 +3,7 @@ use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
 use crate::common_plugins::{
     Velocity,
-    kenney_new_platformer::{self, space_shooter::SpaceShooterResources},
+    kenney::{self, space_shooter::SpaceShooterResources},
 };
 
 mod action_game;
@@ -43,9 +43,9 @@ fn setup(mut commands: Commands, space_shooter_resource: Res<SpaceShooterResourc
     commands.spawn((
         Transform::from_xyz(0., 0., 1.).with_scale(Vec3::splat(0.5)),
         Sprite::default(),
-        kenney_new_platformer::characters::SpriteController {
-            character: kenney_new_platformer::characters::Character::Purple,
-            animation: kenney_new_platformer::characters::Animation::Walk,
+        kenney::characters::SpriteController {
+            character: kenney::characters::Character::Purple,
+            animation: kenney::characters::Animation::Walk,
             ..default()
         },
         Velocity::default(),
@@ -54,9 +54,9 @@ fn setup(mut commands: Commands, space_shooter_resource: Res<SpaceShooterResourc
     commands.spawn((
         Transform::from_xyz(0., 100., 1.).with_scale(Vec3::splat(0.5)),
         Sprite::default(),
-        kenney_new_platformer::characters::SpriteController {
-            character: kenney_new_platformer::characters::Character::Green,
-            animation: kenney_new_platformer::characters::Animation::Front,
+        kenney::characters::SpriteController {
+            character: kenney::characters::Character::Green,
+            animation: kenney::characters::Animation::Front,
             ..default()
         },
         Velocity::default(),
@@ -64,8 +64,8 @@ fn setup(mut commands: Commands, space_shooter_resource: Res<SpaceShooterResourc
     ));
     commands.spawn((
         Transform::from_xyz(0., 200., 1.).with_scale(Vec3::splat(0.5)),
-        kenney_new_platformer::space_shooter::sprite_component(
-            kenney_new_platformer::space_shooter::Element::PlayerShip1Green,
+        kenney::space_shooter::sprite_component(
+            kenney::space_shooter::Element::PlayerShip1Green,
             &space_shooter_resource,
         ),
         Velocity::default(),
