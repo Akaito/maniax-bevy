@@ -3,18 +3,18 @@ use serde::Deserialize;
 
 #[derive(Debug, Clone)] // core
 #[derive(Deserialize)] // serde
-pub(super) struct KenneyTextureAtlas {
-    //#[serde(rename = "@imagePath")]
-    //pub image_path: String,
+pub(super) struct KenneyTextureAtlas<FrameName> {
+    #[serde(rename = "@imagePath")]
+    pub image_path: String,
     #[serde(rename = "SubTexture")]
-    pub sub_textures: Vec<KenneySubTexture>,
+    pub sub_textures: Vec<KenneySubTexture<FrameName>>,
 }
 
 #[derive(Debug, Clone)] // core
 #[derive(Deserialize)] // serde
-pub(super) struct KenneySubTexture {
-    //#[serde(rename = "@name")]
-    //pub name: String,
+pub(super) struct KenneySubTexture<FrameName> {
+    #[serde(rename = "@name")]
+    pub name: FrameName,
     #[serde(rename = "@x")]
     pub x: u32,
     #[serde(rename = "@y")]
@@ -25,7 +25,7 @@ pub(super) struct KenneySubTexture {
     pub height: u32,
 }
 
-impl KenneyTextureAtlas {
+impl<FrameName> KenneyTextureAtlas<FrameName> {
     pub(super) fn bevy_atlas_layout(&self) -> TextureAtlasLayout {
         let first_cell = self
             .sub_textures

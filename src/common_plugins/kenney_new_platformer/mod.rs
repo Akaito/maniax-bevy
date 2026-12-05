@@ -32,7 +32,8 @@ fn load_assets(
     f.read_to_end(&mut buffer)
         .expect("should be able to read whole Kenney characters XML file");
     drop(f);
-    let atlas: kenney_atlas::KenneyTextureAtlas = serde_xml_rs::from_reader(buffer.as_slice())
-        .expect("parse of tested Kenney texture atlas should succeed");
+    let atlas: kenney_atlas::KenneyTextureAtlas<String> =
+        serde_xml_rs::from_reader(buffer.as_slice())
+            .expect("parse of tested Kenney texture atlas should succeed");
     characters_handles.atlas_layout = asset_server.add(atlas.bevy_atlas_layout());
 }

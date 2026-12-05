@@ -100,7 +100,7 @@ fn kenney_spritesheet_characters() {
     let s = include_str!(
         "../../../assets/kenney_new-platformer-pack-1.1/Spritesheets/spritesheet-characters-double.xml"
     );
-    let atlas: KenneyTextureAtlas = serde_xml_rs::from_str(s).unwrap();
+    let atlas: KenneyTextureAtlas<String> = serde_xml_rs::from_str(s).unwrap();
     assert!(!atlas.sub_textures.is_empty());
 
     // ensure consistently-sized grid
