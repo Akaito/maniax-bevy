@@ -1,7 +1,10 @@
 use bevy::{log::LogPlugin, prelude::*, window::WindowResolution};
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
-use crate::common_plugins::{Velocity, kenney_new_platformer};
+use crate::common_plugins::{
+    Velocity,
+    kenney_new_platformer::{self, space_shooter::SpaceShooterResources},
+};
 
 mod action_game;
 mod common_plugins;
@@ -35,7 +38,7 @@ fn main() {
         .run();
 }
 
-fn setup(mut commands: Commands) {
+fn setup(mut commands: Commands, space_shooter_resource: Res<SpaceShooterResources>) {
     commands.spawn(Camera2d);
     commands.spawn((
         Transform::from_xyz(0., 0., 1.).with_scale(Vec3::splat(0.5)),
@@ -56,6 +59,15 @@ fn setup(mut commands: Commands) {
             animation: kenney_new_platformer::characters::Animation::Front,
             ..default()
         },
+        Velocity::default(),
+        action_game::ButtonDashMan::default(),
+    ));
+    commands.spawn((
+        Transform::from_xyz(0., 200., 1.).with_scale(Vec3::splat(0.5)),
+        kenney_new_platformer::space_shooter::sprite_component(
+            kenney_new_platformer::space_shooter::Element::PlayerShip1Green,
+            &space_shooter_resource,
+        ),
         Velocity::default(),
         action_game::ButtonDashMan::default(),
     ));

@@ -1,4 +1,9 @@
 use bevy::prelude::*;
+use std::io::Read as _;
+
+use crate::common_plugins::kenney_new_platformer::{
+    SHEET_CHARACTERS_FRONT_PNG, SHEET_CHARACTERS_FRONT_XML, kenney_atlas,
+};
 
 #[allow(non_camel_case_types)]
 #[derive(Resource, Default)]
@@ -93,9 +98,27 @@ impl Animation {
     }
 }
 
+pub(super) fn load_assets(
+    asset_server: ResMut<AssetServer>,
+    mut characters_handles: ResMut<CharacterResources>,
+) {
+    characters_handles.image = asset_server.load(SHEET_CHARACTERS_FRONT_PNG);
+
+    let mut f = std::fs::File::open(format!("assets/{SHEET_CHARACTERS_FRONT_XML}"))
+        .expect("Kenney characters atlas XML file should exist");
+    let mut buffer = vec![];
+    f.read_to_end(&mut buffer)
+        .expect("should be able to read whole Kenney characters XML file");
+    drop(f);
+    let atlas: kenney_atlas::KenneyTextureAtlas<String> =
+        serde_xml_rs::from_reader(buffer.as_slice())
+            .expect("parse of tested Kenney texture atlas should succeed");
+    characters_handles.atlas_layout = asset_server.add(atlas.bevy_atlas_layout());
+}
+
 #[test]
 fn kenney_spritesheet_characters() {
-    use crate::common_plugins::kenney_new_platformer::kenney_atlas::KenneyTextureAtlas;
+    use kenney_atlas::KenneyTextureAtlas;
 
     let s = include_str!(
         "../../../assets/kenney_new-platformer-pack-1.1/Spritesheets/spritesheet-characters-double.xml"
