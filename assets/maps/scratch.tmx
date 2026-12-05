@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="10" tilewidth="128" tileheight="128" infinite="0" nextlayerid="3" nextobjectid="4">
+ <tileset firstgid="1" source="kenney_new_platformer_tiles.tsx"/>
+ <layer id="1" name="terrain" width="16" height="10">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,179,180,181,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+174,174,174,174,176,0,0,0,0,0,0,0,0,0,0,0,
+171,171,171,171,173,0,0,0,0,0,0,0,0,0,0,0,
+171,171,171,171,173,174,174,174,174,174,174,176,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="2" name="objects">
+  <object id="1" gid="37" x="511.109" y="876.772" width="128" height="128">
+   <properties>
+    <property name="components" type="list">
+     <item value="LifePickup"/>
+    </property>
+   </properties>
+  </object>
+  <object id="2" gid="56" x="1410.96" y="640.923" width="128" height="128"/>
+  <object id="3" gid="89" x="68.4383" y="833.231" width="128" height="128">
+   <properties>
+    <property name="components" type="list">
+     <item value="ButtonDashMan"/>
+    </property>
+   </properties>
+  </object>
+ </objectgroup>
+</map>
