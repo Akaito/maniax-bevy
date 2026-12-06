@@ -3,7 +3,7 @@ use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
 use crate::common_plugins::{
     Velocity,
-    kenney::{self, space_shooter::SpaceShooterResources},
+    kenney::{self, KenneyAssetHandles, space_shooter::SpaceShooterResources},
 };
 
 mod action_game;
@@ -38,7 +38,13 @@ fn main() {
         .run();
 }
 
-fn setup(mut commands: Commands, space_shooter_resource: Res<SpaceShooterResources>) {
+fn setup(
+    mut commands: Commands,
+    asset_server: Res<AssetServer>,
+    space_shooter_resource: Res<SpaceShooterResources>,
+    kenney_asset_handles: Res<KenneyAssetHandles>,
+    kenney_sheets: Res<Assets<kenney::kenney_sheet_loader::KenneySpritesheet>>,
+) {
     commands.spawn(Camera2d);
     commands.spawn((
         Transform::from_xyz(0., 0., 1.).with_scale(Vec3::splat(0.5)),
@@ -62,11 +68,27 @@ fn setup(mut commands: Commands, space_shooter_resource: Res<SpaceShooterResourc
         Velocity::default(),
         action_game::ButtonDashMan::default(),
     ));
+
+    let sheet: Handle<kenney::kenney_sheet_loader::KenneySpritesheet> = asset_server
+        .get_handle(kenney::space_shooter::SHEET_XML)
+        .expect("assuming space-shooter sheet is loaded");
+    let sheet = kenney_sheets
+        .get(sheet.id())
+        .expect("assuming space-shooter sheet can be got");
     commands.spawn((
         Transform::from_xyz(0., 200., 1.).with_scale(Vec3::splat(0.5)),
+        /*
         kenney::space_shooter::sprite_component(
             kenney::space_shooter::Element::PlayerShip1Green,
             &space_shooter_resource,
+        ),
+        */
+        Sprite::from_atlas_image(
+            sheet.image.clone(),
+            TextureAtlas {
+                layout: sheet.bevy_atlas_layout.clone(),
+                index: kenney::space_shooter::Element::LaserBlue03 as usize,
+            },
         ),
         Velocity::default(),
         action_game::ButtonDashMan::default(),
