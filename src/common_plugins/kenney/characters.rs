@@ -18,7 +18,7 @@ impl CharacterResources {
     }
 }
 
-#[derive(Component, Debug, Default)]
+#[derive(Component, Debug, Default, Clone, Copy)]
 pub struct SpriteController {
     pub character: Character,
     pub animation: Animation,

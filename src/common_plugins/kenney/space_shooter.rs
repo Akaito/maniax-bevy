@@ -5,7 +5,8 @@ use std::io::Read as _;
 use crate::common_plugins::kenney::kenney_atlas;
 
 pub const SHEET_PNG: &str = "kenney_space-shooter-remastered/Spritesheet/sheet.png";
-pub const SHEET_XML: &str = "kenney_space-shooter-remastered/Spritesheet/sheet.xml";
+pub const SHEET_XML: &str =
+    "kenney_space-shooter-remastered/Spritesheet/sheet.kenneyspritesheet.xml";
 
 #[allow(non_camel_case_types)]
 #[derive(Resource, Default)]
@@ -642,7 +643,9 @@ pub(super) fn load_assets(
 fn kenney_spritesheet_space_shooter() {
     use kenney_atlas::KenneyTextureAtlas;
 
-    let s = include_str!("../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.xml");
+    let s = include_str!(
+        "../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.kenneyspritesheet.xml"
+    );
     let atlas: KenneyTextureAtlas<Element> = serde_xml_rs::from_str(s).unwrap();
     assert!(!atlas.sub_textures.is_empty());
 

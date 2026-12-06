@@ -23,6 +23,7 @@ impl Plugin for AssetsPlugin {
             .insert_resource(space_shooter::SpaceShooterResources::default())
             .insert_resource(KenneyAssetHandles::default())
             .init_asset::<kenney_sheet_loader::KenneySpritesheet>()
+            .init_asset::<kenney_sheet_loader::KenneySubTextureAtlas>()
             .init_asset_loader::<kenney_sheet_loader::KenneySpritesheetLoader>()
             .add_systems(
                 PreStartup,

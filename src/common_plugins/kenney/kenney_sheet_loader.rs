@@ -16,6 +16,12 @@ pub struct KenneySpritesheet
     pub bevy_atlas_layout: Handle<TextureAtlasLayout>,
 }
 
+#[derive(Debug)] // core
+#[derive(Asset, bevy::reflect::TypePath)] // bevy
+pub(super) struct KenneySubTextureAtlas {
+    atlas: TextureAtlas,
+}
+
 /*
 impl<SubTextureName> KenneySpritesheet<SubTextureName>
 where
@@ -68,6 +74,10 @@ impl AssetLoader for KenneySpritesheetLoader {
     type Settings = ();
     type Error = KenneySpritesheetLoaderError;
 
+    fn extensions(&self) -> &[&str] {
+        &["kenneyspritesheet.xml"]
+    }
+
     async fn load(
         &self,
         reader: &mut dyn bevy::asset::io::Reader,
@@ -92,6 +102,8 @@ impl AssetLoader for KenneySpritesheetLoader {
             });
         }
 
+        /////
+        // Load the associated image (nested asset load).
         // XML file's path.
         let image_path: std::path::PathBuf = load_context.path().path().into();
         // Drop XML filename (resulting in dir containing the XML file).
@@ -106,10 +118,26 @@ impl AssetLoader for KenneySpritesheetLoader {
             .join(kenney_atlas.image_path.clone())
             .to_string_lossy() // should maybe use OsString instead?
             .to_string();
+        // Load the image asset.
         let image = load_context.load::<Image>(image_path);
 
+        // Create and add the labeled layout.
         let bevy_atlas_layout =
             load_context.add_labeled_asset("TextureAtlasLayout", kenney_atlas.bevy_atlas_layout());
+
+        // Add labeled assets for each frame, for easy asset path reference.
+        for (index, subtex) in kenney_atlas.sub_textures.iter().enumerate() {
+            load_context.add_labeled_asset(
+                format!("SubTexture/{}", subtex.name),
+                KenneySubTextureAtlas {
+                    atlas: TextureAtlas {
+                        layout: bevy_atlas_layout.clone(),
+                        index,
+                    },
+                },
+            );
+        }
+
         Ok(Self::Asset {
             //kenney_atlas,
             image,

@@ -52,7 +52,9 @@ impl<FrameName> KenneyTextureAtlas<FrameName> {
 
 #[test]
 fn space_spritesheet() {
-    let s = include_str!("../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.xml");
+    let s = include_str!(
+        "../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.kenneyspritesheet.xml"
+    );
     let atlas: KenneyTextureAtlas<String> = serde_xml_rs::from_str(s).unwrap();
     let bevy_atlas = atlas.bevy_atlas_layout();
     assert!(bevy_atlas.size.x <= 1024);
