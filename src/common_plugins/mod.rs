@@ -1,4 +1,5 @@
 pub mod kenney;
+pub mod load_waiter;
 mod quit_buttons;
 mod velocity;
 

@@ -53,7 +53,7 @@ impl<FrameName> KenneyTextureAtlas<FrameName> {
 #[test]
 fn space_spritesheet() {
     let s = include_str!(
-        "../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.kenneyspritesheet.xml"
+        "../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.kenneyatlas.xml"
     );
     let atlas: KenneyTextureAtlas<String> = serde_xml_rs::from_str(s).unwrap();
     let bevy_atlas = atlas.bevy_atlas_layout();

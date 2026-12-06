@@ -1,20 +1,23 @@
-use bevy::prelude::*;
+use bevy::{asset::LoadedFolder, prelude::*};
 use serde::Deserialize;
 use std::io::Read as _;
 
-use crate::common_plugins::kenney::kenney_atlas;
+use crate::common_plugins::{
+    kenney::{kenney_atlas, kenney_sheet_loader::KenneySpritesheet},
+    load_waiter,
+};
 
-pub const SHEET_PNG: &str = "kenney_space-shooter-remastered/Spritesheet/sheet.png";
-pub const SHEET_XML: &str =
-    "kenney_space-shooter-remastered/Spritesheet/sheet.kenneyspritesheet.xml";
+pub const SHEET_XML: &str = "kenney_space-shooter-remastered/Spritesheet/sheet.kenneyatlas.xml";
 
 #[allow(non_camel_case_types)]
 #[derive(Resource, Default)]
 pub struct SpaceShooterResources {
-    pub image: Handle<Image>,
-    pub atlas_layout: Handle<TextureAtlasLayout>,
+    //pub image: Handle<Image>,
+    //pub atlas_layout: Handle<TextureAtlasLayout>,
+    spritesheet_folder: Handle<LoadedFolder>,
 }
 
+/*
 pub fn sprite_component(element: Element, handles: &SpaceShooterResources) -> Sprite {
     Sprite::from_atlas_image(
         handles.image.clone(),
@@ -23,6 +26,24 @@ pub fn sprite_component(element: Element, handles: &SpaceShooterResources) -> Sp
             index: element as usize,
         },
     )
+}
+*/
+
+pub fn load_game_mode_assets(
+    mut commands: Commands,
+    asset_server: Res<AssetServer>,
+    mut loading_data: ResMut<load_waiter::LoadingData>,
+) {
+    //handles.kenneysheet = asset_server.load(SHEET_XML);
+    let folder = asset_server.load_folder("kenney_space-shooter-remastered/Spritesheet");
+    commands.insert_resource(SpaceShooterResources {
+        spritesheet_folder: folder.clone(),
+    });
+    loading_data.wait_for(folder.into());
+}
+
+pub fn load_level_1_1(mut commands: Commands) {
+    println!("LOAD LEVEL 1-1");
 }
 
 /// Unerlying value MUST match spritesheet order.
@@ -621,30 +642,12 @@ pub enum Element {
     WingYellow7,
 }
 
-pub(super) fn load_assets(
-    asset_server: ResMut<AssetServer>,
-    mut handles: ResMut<SpaceShooterResources>,
-) {
-    handles.image = asset_server.load(SHEET_PNG);
-
-    let mut f = std::fs::File::open(format!("assets/{SHEET_XML}"))
-        .expect("Kenney space-shooter atlas XML file should exist");
-    let mut buffer = vec![];
-    f.read_to_end(&mut buffer)
-        .expect("should be able to read whole Kenney space-shooter XML file");
-    drop(f);
-    let atlas: kenney_atlas::KenneyTextureAtlas<Element> =
-        serde_xml_rs::from_reader(buffer.as_slice())
-            .expect("parse of tested Kenney texture atlas should succeed");
-    handles.atlas_layout = asset_server.add(atlas.bevy_atlas_layout());
-}
-
 #[test]
 fn kenney_spritesheet_space_shooter() {
     use kenney_atlas::KenneyTextureAtlas;
 
     let s = include_str!(
-        "../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.kenneyspritesheet.xml"
+        "../../../assets/kenney_space-shooter-remastered/Spritesheet/sheet.kenneyatlas.xml"
     );
     let atlas: KenneyTextureAtlas<Element> = serde_xml_rs::from_str(s).unwrap();
     assert!(!atlas.sub_textures.is_empty());

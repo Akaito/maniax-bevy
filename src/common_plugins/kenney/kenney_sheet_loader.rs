@@ -75,7 +75,7 @@ impl AssetLoader for KenneySpritesheetLoader {
     type Error = KenneySpritesheetLoaderError;
 
     fn extensions(&self) -> &[&str] {
-        &["kenneyspritesheet.xml"]
+        &["kenneyatlas.xml"]
     }
 
     async fn load(
@@ -101,6 +101,8 @@ impl AssetLoader for KenneySpritesheetLoader {
                 image_path: "".to_string(),
             });
         }
+
+        println!("KENNEY SHEET LOADING...");
 
         /////
         // Load the associated image (nested asset load).

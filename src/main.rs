@@ -1,14 +1,24 @@
-use bevy::{log::LogPlugin, prelude::*, window::WindowResolution};
+use bevy::{ecs::system::SystemId, log::LogPlugin, prelude::*, window::WindowResolution};
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
 use crate::common_plugins::{
     Velocity,
-    kenney::{self, KenneyAssetHandles, space_shooter::SpaceShooterResources},
+    kenney::{self, space_shooter::SpaceShooterResources},
 };
 
 mod action_game;
 mod common_plugins;
 pub mod config;
+
+#[derive(Resource)]
+struct GameModeLoaders {
+    //unload_current_level: SystemId,
+    //load_action_game: SystemId,
+    shooting_game: SystemId,
+}
+
+#[derive(Component)]
+struct PerLevelEntity;
 
 fn main() {
     App::new()
@@ -33,11 +43,13 @@ fn main() {
         .add_plugins(common_plugins::VelocityPlugin)
         .add_plugins(common_plugins::KenneyNewPlatformerAssets)
         .add_plugins(action_game::ActionGamePlugin)
+        .add_plugins(common_plugins::load_waiter::LoadWaiterPlugin)
         .add_systems(Startup, (setup, setup2))
         .insert_resource(ClearColor(config::colors::DRACULA.background))
         .run();
 }
 
+// BSN/scene style.
 fn setup2(world: &mut World) {
     world.queue_spawn_scene_list(bsn_list! {
         Camera2d
@@ -62,6 +74,7 @@ fn setup2(world: &mut World) {
     });
 }
 
+// Original style.
 fn setup(
     mut commands: Commands,
     //asset_server: Res<AssetServer>,
@@ -69,6 +82,14 @@ fn setup(
     //kenney_asset_handles: Res<KenneyAssetHandles>,
     //kenney_sheets: Res<Assets<kenney::kenney_sheet_loader::KenneySpritesheet>>,
 ) {
+    let level_loaders = GameModeLoaders {
+        //unload_current_level: commands.register_system(unload_current_level),
+        //load_action_game: commands.register_system(load_action_game),
+        shooting_game: commands.register_system(kenney::space_shooter::load_game_mode_assets),
+    };
+    commands.run_system(level_loaders.shooting_game);
+    commands.insert_resource(level_loaders);
+
     /*
     let sheet: Handle<kenney::kenney_sheet_loader::KenneySpritesheet> = asset_server
         .get_handle(kenney::space_shooter::SHEET_XML)
@@ -79,10 +100,12 @@ fn setup(
     */
     commands.spawn((
         Transform::from_xyz(0., 200., 1.).with_scale(Vec3::splat(0.5)),
+        /*
         kenney::space_shooter::sprite_component(
             kenney::space_shooter::Element::PlayerShip1Green,
             &space_shooter_resource,
         ),
+        */
         /*
         Sprite::from_atlas_image(
             sheet.image.clone(),
